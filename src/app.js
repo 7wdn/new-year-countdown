@@ -8,35 +8,11 @@
   var settingsStore = window.XC_SETTINGS;
   var settings = settingsStore.values;
 
-  /* ---------- URL 参数（临时覆盖，不写入设置） ----------
-   * ?s=秒 &m=分 &h=时 &d=天   自定义倒计时时长（从当前时间起算）
-   * ?endtext=文案             自定义倒计时结束文案
-   */
-  var params = new URLSearchParams(window.location.search);
-
-  function parseCountParam(raw) {
-    if (typeof raw !== "string" || raw.trim() === "") return null;
-    var value = parseInt(raw, 10);
-    return Number.isFinite(value) && Number.isInteger(value) ? value : null;
-  }
-
-  var days = parseCountParam(params.get("d"));
-  var hours = parseCountParam(params.get("h"));
-  var minutes = parseCountParam(params.get("m"));
-  var seconds = parseCountParam(params.get("s"));
-  var urlDurationSeconds = null;
-  if (days !== null || hours !== null || minutes !== null || seconds !== null) {
-    urlDurationSeconds =
-      (days || 0) * 86400 + (hours || 0) * 3600 + (minutes || 0) * 60 + (seconds || 0);
-  }
-  var endTextParam = params.get("endtext");
-
   /* 默认结束文案（是否带「新年快乐！」随机一次，页面生命周期内固定） */
   var autoEndText = "烟火向星辰，所愿皆成真。" + (Math.random() > 0.5 ? " 新年快乐！" : "");
 
   /* ---------- 解析当前生效的倒计时目标 / 结束文案 / 副标题 ---------- */
   function resolveTarget() {
-    if (urlDurationSeconds !== null) return new Date(Date.now() + urlDurationSeconds * 1000);
     if (settings.countdownMode === "datetime") {
       var custom = new Date(settings.customTarget);
       if (!isNaN(custom.getTime())) return custom;
@@ -53,7 +29,6 @@
   }
 
   function resolveEndText() {
-    if (typeof endTextParam === "string") return endTextParam;
     if (typeof settings.endText === "string" && settings.endText.trim() !== "") {
       return settings.endText;
     }
