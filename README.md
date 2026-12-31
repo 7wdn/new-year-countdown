@@ -1,6 +1,22 @@
 # 新年倒计时
 
+![新年倒计时主界面：烟花绽放](docs/screenshots/hero.jpg)
+
 双击 `index.html` 即可在浏览器中打开（无需启动服务、无需联网），包含烟花特效、新年倒计时、愿望弹幕和可持久化的设置抽屉，适配桌面、平板与手机。**年份自动推算，每年都可直接使用，无需改代码。**
+
+## 截图
+
+| 翻页时钟样式 | 隐藏设置按钮（截图 / 录屏用） |
+| --- | --- |
+| ![翻页时钟样式](docs/screenshots/flip-clock.jpg) | ![隐藏设置按钮后的干净画面](docs/screenshots/settings-hidden.jpg) |
+
+| 设置抽屉：倒计时 / 内容 | 设置抽屉：烟花 / 音效 |
+| --- | --- |
+| ![设置抽屉上半部分](docs/screenshots/settings-drawer.jpg) | ![设置抽屉下半部分](docs/screenshots/settings-drawer-more.jpg) |
+
+| 手机端主页面 | 手机端设置抽屉 |
+| --- | --- |
+| <img src="docs/screenshots/mobile.jpg" width="280" alt="手机端主页面"> | <img src="docs/screenshots/mobile-settings.jpg" width="280" alt="手机端设置抽屉"> |
 
 ## 年份自动推算
 
@@ -23,6 +39,7 @@ new-year-countdown/
 │   ├── layout.css          布局补充（倒计时挂载容器）
 │   └── settings-dialog.css 设置抽屉样式（含手机 / 横屏自适应）
 ├── assets/                 站点图标
+├── docs/screenshots/       README 截图
 ├── vendor/                 第三方库（保留压缩版本，未改动逻辑）
 │   ├── three.min.js        three.js + 后处理（EffectComposer / RenderPass / UnrealBloomPass）
 │   └── flip-clock.min.js   翻页时钟倒计时
