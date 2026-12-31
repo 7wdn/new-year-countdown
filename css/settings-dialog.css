@@ -1,0 +1,464 @@
+/*
+ * 设置抽屉样式（自适应桌面 / 平板 / 手机）
+ */
+
+[hidden] {
+  display: none !important;
+}
+
+/* ---------- 右上角「设置」按钮 ---------- */
+.xc-settings-fab {
+  position: fixed;
+  top: 12px;
+  right: 12px;
+  top: max(12px, env(safe-area-inset-top));
+  right: max(12px, env(safe-area-inset-right));
+  z-index: 1200;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(0, 0, 0, 0.55);
+  color: #fff;
+  font-size: 13px;
+  font-family: inherit;
+  line-height: 1;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  transition: background 0.2s ease, border-color 0.2s ease, opacity 0.18s ease, transform 0.18s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.xc-settings-fab--hidden {
+  opacity: 0;
+  transform: translateY(-6px);
+  pointer-events: none;
+}
+.xc-settings-fab-hotspot {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 140px;
+  height: 84px;
+  z-index: 1190;
+  display: none;
+  background: transparent;
+  -webkit-tap-highlight-color: transparent;
+}
+.xc-settings-fab:hover {
+  background: rgba(0, 0, 0, 0.78);
+  border-color: rgba(255, 255, 255, 0.35);
+}
+.xc-settings-fab svg {
+  display: block;
+}
+
+/* ---------- 抽屉容器 ---------- */
+.xc-settings-root {
+  position: fixed;
+  inset: 0;
+  z-index: 1300;
+}
+.xc-settings-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.25);
+  opacity: 0;
+  transition: opacity 0.22s ease;
+}
+.xc-settings-root.open .xc-settings-backdrop {
+  opacity: 1;
+}
+.xc-settings-drawer {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(380px, 100vw);
+  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+  background: rgba(12, 12, 16, 0.86);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-left: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: -12px 0 40px rgba(0, 0, 0, 0.5);
+  color: #e5e7eb;
+  transform: translateX(100%);
+  transition: transform 0.22s ease;
+  font-family: inherit;
+}
+.xc-settings-root.open .xc-settings-drawer {
+  transform: translateX(0);
+}
+
+/* ---------- 头部 ---------- */
+.xc-settings-header {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+  padding-top: max(14px, env(safe-area-inset-top));
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+.xc-settings-header h2 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+.xc-settings-close {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  border: none;
+  background: transparent;
+  color: #e5e7eb;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  -webkit-tap-highlight-color: transparent;
+}
+.xc-settings-close:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* ---------- 滚动主体 ---------- */
+.xc-settings-body {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  padding: 4px 16px 16px;
+}
+.xc-settings-body::-webkit-scrollbar {
+  width: 8px;
+}
+.xc-settings-body::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.18);
+  border-radius: 4px;
+}
+.xc-settings-body::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* ---------- 分组 ---------- */
+.xc-section {
+  padding: 14px 0 4px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+.xc-section:last-child {
+  border-bottom: none;
+}
+.xc-section h3 {
+  margin: 0 0 12px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #a78bfa;
+  letter-spacing: 0.14em;
+}
+
+/* ---------- 表单控件 ---------- */
+.xc-field {
+  margin-bottom: 12px;
+}
+.xc-field > label {
+  display: block;
+  font-size: 13px;
+  color: #cbd5e1;
+  margin-bottom: 6px;
+}
+.xc-field-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 34px;
+}
+.xc-field-row > label {
+  margin-bottom: 0;
+}
+.xc-field select,
+.xc-field input[type="text"],
+.xc-field input[type="datetime-local"],
+.xc-field input[type="number"] {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 9px 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.07);
+  color: #f3f4f6;
+  font-size: 14px;
+  font-family: inherit;
+  outline: none;
+  color-scheme: dark;
+  transition: border-color 0.15s ease, background 0.15s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.xc-field select:focus,
+.xc-field input:focus {
+  border-color: rgba(168, 85, 247, 0.65);
+  background: rgba(255, 255, 255, 0.1);
+}
+.xc-field select option {
+  background-color: #1f1f1f;
+  color: #ebebeb;
+}
+.xc-field input::placeholder {
+  color: #6b7280;
+}
+
+/* 相对时长：天 / 时 / 分 / 秒 */
+.xc-duration-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+.xc-duration-cell {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+.xc-duration-cell input[type="number"] {
+  text-align: center;
+  padding: 9px 4px;
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+.xc-duration-cell input[type="number"]::-webkit-outer-spin-button,
+.xc-duration-cell input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+.xc-duration-cell span {
+  flex: 0 0 auto;
+  font-size: 12px;
+  color: #9ca3af;
+}
+
+/* 开关 */
+.xc-switch {
+  width: 20px;
+  height: 20px;
+  flex: 0 0 auto;
+  accent-color: #a855f7;
+  cursor: pointer;
+}
+
+/* ---------- 内置愿望列表 ---------- */
+.xc-wish-list {
+  list-style: none;
+  margin: 0 0 8px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 220px;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.xc-wish-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 13px;
+}
+.xc-wish-item span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.xc-wish-del {
+  flex: 0 0 auto;
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  border: none;
+  background: transparent;
+  color: #9ca3af;
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.xc-wish-del:hover {
+  background: rgba(239, 68, 68, 0.2);
+  color: #f87171;
+}
+.xc-wish-empty {
+  font-size: 12px;
+  color: #6b7280;
+  padding: 4px 2px;
+}
+.xc-wish-add {
+  display: flex;
+  gap: 8px;
+}
+.xc-wish-add input[type="text"] {
+  flex: 1 1 auto;
+  width: auto;
+  min-width: 0;
+}
+.xc-wish-add button {
+  flex: 0 0 auto;
+  padding: 0 14px;
+  border-radius: 8px;
+  border: 1px solid rgba(168, 85, 247, 0.5);
+  background: rgba(168, 85, 247, 0.2);
+  color: #e9d5ff;
+  font-size: 13px;
+  font-family: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.xc-wish-add button:hover {
+  background: rgba(168, 85, 247, 0.35);
+}
+
+/* ---------- 滑块 ---------- */
+.xc-slider-field {
+  margin-bottom: 12px;
+}
+.xc-slider-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 4px;
+  font-size: 13px;
+  color: #cbd5e1;
+}
+.xc-slider-head span {
+  color: #93c5fd;
+  font-variant-numeric: tabular-nums;
+  font-size: 12px;
+}
+.xc-slider-field input[type="range"] {
+  display: block;
+  width: 100%;
+  margin: 0;
+  height: 26px;
+  accent-color: #a855f7;
+  cursor: pointer;
+}
+
+/* ---------- 底部按钮 ---------- */
+.xc-settings-footer {
+  flex: 0 0 auto;
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+  padding: 12px 16px;
+  padding-bottom: max(12px, env(safe-area-inset-bottom));
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(12, 12, 16, 0.6);
+}
+.xc-btn {
+  padding: 10px 18px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-family: inherit;
+  cursor: pointer;
+  border: 1px solid transparent;
+  -webkit-tap-highlight-color: transparent;
+}
+.xc-btn-reset {
+  margin-right: auto;
+  background: transparent;
+  border-color: rgba(255, 255, 255, 0.2);
+  color: #fca5a5;
+}
+.xc-btn-reset:hover {
+  background: rgba(239, 68, 68, 0.15);
+}
+.xc-btn-primary {
+  background: linear-gradient(90deg, #7c3aed, #2563eb);
+  color: #fff;
+}
+.xc-btn-primary:hover {
+  filter: brightness(1.1);
+}
+
+/* ---------- 手机（竖屏）自适应 ---------- */
+@media (max-width: 640px) {
+  .xc-settings-fab-hotspot {
+    width: 120px;
+    height: 84px;
+  }
+  .xc-settings-fab {
+    top: max(10px, env(safe-area-inset-top));
+    right: max(10px, env(safe-area-inset-right));
+    padding: 9px 12px;
+    font-size: 14px;
+  }
+  .xc-settings-drawer {
+    width: 100vw;
+    border-left: none;
+    background: rgba(10, 10, 14, 0.92);
+  }
+  .xc-settings-backdrop {
+    background: rgba(0, 0, 0, 0.4);
+  }
+  /* 16px 字号避免 iOS 聚焦输入框时自动放大页面 */
+  .xc-field select,
+  .xc-field input[type="text"],
+  .xc-field input[type="datetime-local"],
+  .xc-field input[type="number"] {
+    font-size: 16px;
+    padding: 11px 12px;
+  }
+  .xc-duration-cell input[type="number"] {
+    padding: 11px 4px;
+  }
+  .xc-field-row {
+    min-height: 40px;
+  }
+  .xc-switch {
+    width: 22px;
+    height: 22px;
+  }
+  .xc-wish-del {
+    width: 32px;
+    height: 32px;
+    font-size: 18px;
+  }
+  .xc-wish-add button {
+    padding: 0 16px;
+    font-size: 14px;
+  }
+  .xc-btn {
+    padding: 12px 20px;
+    font-size: 15px;
+  }
+  .xc-slider-field input[type="range"] {
+    height: 32px;
+  }
+}
+
+/* ---------- 横屏小高度（手机横放 / 平板分屏） ---------- */
+@media (max-height: 480px) {
+  .xc-settings-header {
+    padding-top: 8px;
+    padding-bottom: 8px;
+  }
+  .xc-settings-footer {
+    padding-top: 8px;
+    padding-bottom: max(8px, env(safe-area-inset-bottom));
+  }
+  .xc-section {
+    padding-top: 10px;
+  }
+}
